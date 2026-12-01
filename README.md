@@ -44,3 +44,5 @@ Node.js · Express · MongoDB Atlas · Mongoose · bcrypt · JSON Web Tokens · 
 - ✅ Register / login return a JWT
 - ✅ All project and task routes return **401** with no token
 - ✅ A fake token returns **401** `Invalid or expired token`
+- ✅ User B gets an empty list from `GET /api/projects`
+- ✅ User B gets **403 Forbidden** on every route using User A's project or task IDs
