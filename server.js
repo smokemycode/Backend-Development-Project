@@ -4,6 +4,7 @@ import express from 'express';
 import connectDB from './config/connection.js';
 import userRoutes from './routes/api/userRoutes.js';
 import projectRoutes from './routes/api/projectRoutes.js';
+import taskRoutes from './routes/api/taskRoutes.js';
 
 // Create the app and set the port
 const app = express();
@@ -17,6 +18,9 @@ app.use('/api/users', userRoutes);
 
 // Use the project routes for any requests to /api/projects
 app.use('/api/projects', projectRoutes);
+
+// Use the task routes for any requests to /api/tasks
+app.use('api', taskRoutes);
 
 // Test route
 app.get('/', (req, res) => {
