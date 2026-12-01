@@ -57,4 +57,18 @@ router.put('/tasks/:taskId', authMiddleware, async (req, res) => {
     }
 });
 
+// DELETE /api/tasks/:id: delete a task by ID, only if the logged-in user owns the project it belongs to
+router.delete('/tasks/:taskId', authMiddleware, async (req, res) => {
+    try {
+        const task = await Task.findById(req.params.taskId);
+        if (!task) return res.status(404).json({ message: 'Task not found' });
+        const check = await checkProjectOwner(task.project, req.user._id);
+        if (check.status) return res.status(check.status).json({ message: check.message });
+        await task.deleteOne();
+        res.json({ message: 'Task deleted' });
+    } catch (err) {
+        res.status(400).json({ message: 'Invalid task ID' });
+    }
+});
+
 export default router;
