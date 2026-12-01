@@ -39,4 +39,22 @@ router.get('/projects/:projectId/tasks', authMiddleware, async (req, res) => {
     }
 });
 
+// PUT /api/tasks/:id: update a task by ID, only if the logged-in user owns the project it belongs to
+router.put('/tasks/:taskId', authMiddleware, async (req, res) => {
+    try {
+        const task = await Task.findById(req.params.taskId);
+        if (!task) return res.status(404).json({ message: 'Task not found' });
+        const check = await checkProjectOwner(task.project, req.user._id);
+        if (check.status) return res.status(check.status).json({ message: check.message });
+        const { title, description, status } = req.body;
+        if (title !== undefined) task.title = title;
+        if (description !== undefined) task.description = description;
+        if (status !== undefined) task.status = status;
+        await task.save();
+        res.json(task);
+    } catch (err) {
+        res.status(400).json({ message: err.message }); 
+    }
+});
+
 export default router;
