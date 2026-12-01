@@ -2,6 +2,7 @@
 import { Router } from "express";
 import Project from "../../models/Project.js";
 import { authMiddleware } from "../../utils/auth.js";
+import Task from "../../models/Task.js";
 
 const router = Router();
 
@@ -60,6 +61,24 @@ router.put('/:id', async (req) => {
         res.json(project);
     } catch (err) {
         res.status(400).json({ message: err.message });
+    }
+});
+
+// DELETE /api/projects/:id: delete a project by ID, only if it belongs to the logged-in user
+router.delete('/:id', async (req, res) => {
+    try {
+        const project = await Project.findById(req.params.id);
+        if (!project) {
+            return res.status(404).json({ message: 'Project not found' });
+        }
+        if (project.user.toString() !== req.user._id) {
+            return res.status(403).json({ message: 'Not authorized to delete this project' });
+        }
+        await Task.deleteMany({ project: project._id });
+        await project.remove();
+        res.json({ message: 'Project and its tasks deleted' });
+    } catch (err) {
+        res.status(400).json({ message: 'Invalid project ID' });
     }
 });
 
