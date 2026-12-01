@@ -3,6 +3,7 @@ import 'dotenv/config';
 import express from 'express';
 import connectDB from './config/connection.js';
 import userRoutes from './routes/api/userRoutes.js';
+import projectRoutes from './routes/api/projectRoutes.js';
 
 // Create the app and set the port
 const app = express();
@@ -13,6 +14,9 @@ app.use(express.json());
 
 // Use the user routes for any requests to /api/users
 app.use('/api/users', userRoutes);
+
+// Use the project routes for any requests to /api/projects
+app.use('/api/projects', projectRoutes);
 
 // Test route
 app.get('/', (req, res) => {
