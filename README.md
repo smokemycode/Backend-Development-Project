@@ -39,3 +39,8 @@ Node.js · Express · MongoDB Atlas · Mongoose · bcrypt · JSON Web Tokens · 
 1. `npm install`
 2. Create `.env` with `MONGO_URI`, `PORT`, `JWT_SECRET`
 3. `npm run dev`
+
+## Testing (Postman)
+- ✅ Register / login return a JWT
+- ✅ All project and task routes return **401** with no token
+- ✅ A fake token returns **401** `Invalid or expired token`
