@@ -27,4 +27,16 @@ router.post('/projects/:projectId/tasks', authMiddleware, async (req, res) => {
     }
 });
 
+// GET /api/projects/:projectId/tasks: get all tasks for a project, only if the logged-in user owns the project
+router.get('/projects/:projectId/tasks', authMiddleware, async (req, res) => {
+    try {
+        const check = await checkProjectOwner(req.params.projectId, req.user._id);
+        if (check.status) return res.status(check.status).json({ message: check.message });
+        const tasks = await Task.find({ project: check.project._id });
+        res.json(tasks);
+    } catch (err) {
+        res.status(400).json({ message: 'Invalid project ID' });
+    }
+});
+
 export default router;
