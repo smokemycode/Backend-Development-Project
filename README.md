@@ -35,10 +35,33 @@ Node.js · Express · MongoDB Atlas · Mongoose · bcrypt · JSON Web Tokens · 
 - Protected routes need a header: `Authorization: Bearer <token>`
 - No token → **401 Unauthorized** · Someone else's data → **403 Forbidden**
 
+## Project Structure
+config/connection.js     → connects to MongoDB Atlas
+models/                  → User, Project, Task schemas
+routes/api/userRoutes.js    → register + login
+routes/api/projectRoutes.js → project CRUD (owner only)
+routes/api/taskRoutes.js    → task CRUD (project owner only)
+utils/auth.js            → signToken + authMiddleware
+server.js                → entry point
+
+## Example Requests
+**Register** `POST /api/users/register`
+{ "username": "userA", "email": "usera@test.com", "password": "password123" }
+
+**Create a project** `POST /api/projects` (Header: `Authorization: Bearer <token>`)
+{ "name": "Study Plan", "description": "Finish the TaskMaster lab" }
+
+**Create a task** `POST /api/projects/:projectId/tasks`
+{ "title": "Write README", "status": "To Do" }
+Allowed status values: `To Do`, `In Progress`, `Done`
+
 ## Setup
-1. `npm install`
-2. Create `.env` with `MONGO_URI`, `PORT`, `JWT_SECRET`
-3. `npm run dev`
+1. Clone the repo and run `npm install`
+2. Create a `.env` file:
+   MONGO_URI=your-atlas-connection-string
+   PORT=3001
+   JWT_SECRET=any-long-random-string
+3. Run `npm run dev` → server at http://localhost:3001
 
 ## Testing (Postman)
 - ✅ Register / login return a JWT
